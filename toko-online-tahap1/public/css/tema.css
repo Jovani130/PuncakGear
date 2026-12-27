@@ -33,8 +33,32 @@ a:hover { color: var(--hitam); }
 .aksi-desktop, .menu-akun { display: flex; align-items: center; gap: 1.2rem; }
 .aksi-desktop form, .menu-akun form { margin: 0; }
 .tautan-akun { display: inline-flex; align-items: center; }
-.btn-kecil { background: var(--hitam); color: var(--putih) !important; padding: .55rem 1rem; }
-.btn-kecil:hover { background: var(--volt); color: var(--hitam) !important; }
+.aksi a.btn-kecil,
+.aksi a.keranjang {
+  background: transparent;
+  color: var(--hitam) !important;
+  padding: 0;
+  position: relative;
+}
+
+.aksi a.btn-kecil::after,
+.aksi a.keranjang::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -.3rem;
+  height: 2px;
+  background: var(--hitam);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s var(--laju);
+}
+
+.aksi a.btn-kecil:hover::after,
+.aksi a.keranjang:hover::after {
+  transform: scaleX(1);
+}
 .hitung { display: inline-flex; align-items: center; justify-content: center; min-width: 1.3rem; height: 1.3rem; padding: 0 .3rem; border-radius: 1rem; background: var(--volt); color: var(--hitam); font-size: .7rem; }
 
 .tombol-menu { display: none; position: relative; z-index: 80; width: 2.2rem; height: 2.2rem; background: none; border: 0; padding: 0; cursor: pointer; }
