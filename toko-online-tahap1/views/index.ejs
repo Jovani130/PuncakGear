@@ -9,7 +9,7 @@
 <section class="sampul<%= foto ? ' ada-foto' : '' %>"<% if (foto) { %> style="--foto: url('/img/<%= encodeURIComponent(foto) %>'); --gelap: <%= Number(toko.sampulGelap) || 0.8 %>;"<% } %>>
   <span class="raksasa" id="raksasa" aria-hidden="true"><%= toko.nama %></span>
   <div class="container sampul-isi">
-    <span class="kicker">Koleksi baru</span>
+    <span class="kicker">EDISI PUNCAK</span>
     <h1 class="judul-besar"><% toko.judul.forEach(function (t) { %><span class="baris"><span><%= t %></span></span><% }) %></h1>
     <p class="sampul-teks"><%= toko.slogan %></p>
     <div class="sampul-aksi">

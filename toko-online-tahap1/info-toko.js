@@ -3,7 +3,7 @@
 module.exports = {
   nama: 'Puncak Gear',          // nama toko, tampil di tab browser dan header
   slogan: 'Pilihan terbaik untuk setiap pendakian.',
-  judul: ['PBL', '318'],          // dua baris besar di beranda
+  judul: ['GO', 'PEAK'],          // dua baris besar di beranda
   pengumuman: 'Koleksi baru telah tiba',  // bar hitam paling atas (kosongkan '' untuk menyembunyikan)
   ticker: ['Koleksi baru', 'Belanja mudah', 'Bayar lewat transfer', 'Pantau pesanan dari HP'],
   email: 'jovaniaditya05@gmail.com',                               // tampil di footer jika diisi
