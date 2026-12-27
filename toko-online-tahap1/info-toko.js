@@ -1,7 +1,7 @@
 // Ubah identitas toko di sini: nama, slogan, teks beranda, pengumuman.
 // Simpan file, lalu muat ulang browser (server restart otomatis).
 module.exports = {
-  nama: 'TOKOKU',
+  nama: 'Puncak Gear',          // nama toko, tampil di tab browser dan header
   slogan: 'Pilihan terbaik untuk setiap pendakian.',
   judul: ['PBL', '318'],          // dua baris besar di beranda
   pengumuman: 'Koleksi baru telah tiba',  // bar hitam paling atas (kosongkan '' untuk menyembunyikan)
