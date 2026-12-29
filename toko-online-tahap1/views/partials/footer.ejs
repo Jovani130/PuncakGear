@@ -28,5 +28,62 @@
   </div>
 </footer>
 <script src="/js/motion.js" defer></script>
+<script>
+  window.hideToast = function () {
+    const el = document.getElementById('pg-toast');
+    if (!el) return;
+    el.classList.remove('show');
+  };
+
+  window.showToast = function (pesan, judul) {
+    let el = document.getElementById('pg-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'pg-toast';
+      el.className = 'pg-toast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      el.innerHTML =
+        '<div class="pg-toast-header">' +
+          '<span class="pg-toast-dot"></span>' +
+          '<strong></strong>' +
+          '<small>Baru saja</small>' +
+          '<button type="button" class="pg-toast-close" aria-label="Tutup">&times;</button>' +
+        '</div>' +
+        '<div class="pg-toast-body"></div>';
+      el.querySelector('.pg-toast-close').addEventListener('click', window.hideToast);
+      document.body.appendChild(el);
+    }
+
+    el.querySelector('strong').textContent = judul || 'Puncak Gear';
+    el.querySelector('.pg-toast-body').textContent = pesan || 'Produk ditambahkan ke keranjang.';
+
+    clearTimeout(window.__pgToastTimer);
+    el.classList.remove('show');
+
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        el.classList.add('show');
+      });
+    });
+
+    window.__pgToastTimer = setTimeout(window.hideToast, 4000);
+  };
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.alert, [role="alert"]').forEach(function (el) {
+      if (el.id === 'pg-toast') return;
+      const txt = (el.textContent || '').trim();
+      if (!txt) return;
+      const wrap = el.parentElement && el.parentElement.matches('.container.mt-3')
+        ? el.parentElement
+        : el;
+      wrap.style.display = 'none';
+      setTimeout(function () {
+        window.showToast(txt, 'Puncak Gear');
+      }, 120);
+    });
+  });
+</script>
 </body>
 </html>
