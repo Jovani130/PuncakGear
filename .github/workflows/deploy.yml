@@ -1,3 +1,4 @@
+@'
 name: Deploy PuncakGear to Docker
 
 on:
@@ -9,9 +10,13 @@ jobs:
   deploy:
     runs-on: self-hosted
     steps:
-      - name: Pull latest code & restart Docker
+      - name: Pull latest code & rebuild Docker
         run: |
           cd /var/www/puncakgear/toko-online-tahap1
           git pull origin main
-          docker compose up -d
+          docker compose up -d --build
           docker image prune -f
+'@ | Set-Content -Encoding UTF8 .github/workflows/deploy.yml
+git add .github/workflows/deploy.yml
+git commit -m "ci: rebuild docker image on self-hosted runner deploy"
+git push origin main
