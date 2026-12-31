@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= title ? title + ' | ' : '' %><%= toko.nama %></title>
+  <link rel="icon" type="image/png" href="/img/logo-puncak-gear.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -22,7 +23,10 @@
 <header class="kepala" id="kepala">
   <div class="kepala-isi">
     <button class="tombol-menu" id="tombolMenu" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="menuUtama"><span></span><span></span></button>
-    <a class="logo" href="/"><%= toko.nama %></a>
+    <a class="logo" href="/" style="display:inline-flex;align-items:center;gap:8px;white-space:nowrap;flex-shrink:0;">
+      <img src="/img/logo-puncak-gear.png" alt="Logo <%= toko.nama %>" width="28" height="28" style="object-fit:contain;display:block;">
+      <span><%= toko.nama %></span>
+    </a>
     <nav class="menu-utama" id="menuUtama" aria-label="Menu utama">
       <a href="/produk">Koleksi</a>
       <a href="/produk?urut=rating">Rating tertinggi</a>

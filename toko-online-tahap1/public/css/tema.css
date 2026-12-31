@@ -341,3 +341,15 @@ body { overflow-x: clip; }
   background: #f4f4f4;
   color: #141414;
 }
+.kepala.terbuka .logo img,
+.kepala.is-open .logo img,
+.kepala.aktif .logo img,
+.menu-utama.buka ~ .logo img,
+[data-menu-open="true"] .logo img,
+.kepala:has(#tombolMenu[aria-expanded="true"]) .logo img {
+  filter: brightness(0) invert(1);
+  transition: filter 0.2s ease;
+}
+.logo img {
+  transition: filter 0.2s ease;
+}
